@@ -1,0 +1,69 @@
+import mongoose, { type Document, Schema } from "mongoose"
+
+export interface IMedicalRecord extends Document {
+  patientId: mongoose.Types.ObjectId
+  psychologistId: mongoose.Types.ObjectId
+  sessionId?: mongoose.Types.ObjectId
+  date: Date
+  sessionNotes?: string
+  evolution?: string
+  diagnosis?: string
+  treatmentPlan?: string
+  observations?: string
+  createdAt: Date
+  updatedAt: Date
+}
+
+const medicalRecordSchema = new Schema<IMedicalRecord>(
+  {
+    patientId: {
+      type: Schema.Types.ObjectId,
+      ref: "Patient",
+      required: [true, "Paciente é obrigatório"],
+    },
+    psychologistId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: [true, "Psicólogo é obrigatório"],
+    },
+    sessionId: {
+      type: Schema.Types.ObjectId,
+      ref: "Session",
+    },
+    date: {
+      type: Date,
+      required: [true, "Data é obrigatória"],
+      // Validação de data futura removida para evitar problemas com seed e operações em lote
+    },
+    sessionNotes: {
+      type: String,
+      maxlength: [2000, "Anotações da sessão não podem ter mais de 2000 caracteres"],
+    },
+    evolution: {
+      type: String,
+      maxlength: [2000, "Evolução não pode ter mais de 2000 caracteres"],
+    },
+    diagnosis: {
+      type: String,
+      maxlength: [500, "Diagnóstico não pode ter mais de 500 caracteres"],
+    },
+    treatmentPlan: {
+      type: String,
+      maxlength: [2000, "Plano de tratamento não pode ter mais de 2000 caracteres"],
+    },
+    observations: {
+      type: String,
+      maxlength: [1000, "Observações não podem ter mais de 1000 caracteres"],
+    },
+  },
+  {
+    timestamps: true,
+  },
+)
+
+// Indexes for better query performance
+medicalRecordSchema.index({ patientId: 1, date: -1 })
+medicalRecordSchema.index({ psychologistId: 1, date: -1 })
+medicalRecordSchema.index({ sessionId: 1 })
+
+export default mongoose.model<IMedicalRecord>("MedicalRecord", medicalRecordSchema)

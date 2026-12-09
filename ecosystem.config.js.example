@@ -1,0 +1,21 @@
+module.exports = {
+  apps: [{
+    name: 'psi-sistema-backend',
+    script: 'dist/server.js',
+    cwd: '/home/seu-usuario/psiSistema/psicologia_BACK2025', // ⚠️ AJUSTE ESTE CAMINHO!
+    instances: 1,
+    exec_mode: 'fork',
+    env: {
+      NODE_ENV: 'production',
+      PORT: 5000
+    },
+    autorestart: true,
+    max_memory_restart: '2G',
+    error_file: '/home/seu-usuario/logs/psi-backend-error.log', // ⚠️ AJUSTE ESTE CAMINHO!
+    out_file: '/home/seu-usuario/logs/psi-backend-out.log', // ⚠️ AJUSTE ESTE CAMINHO!
+    log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+    merge_logs: true,
+    watch: false
+  }]
+};
+

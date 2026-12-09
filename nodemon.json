@@ -1,0 +1,17 @@
+{
+  "watch": ["src"],
+  "ext": "ts",
+  "ignore": [
+    "backups/",
+    "node_modules/",
+    "dist/",
+    "*.log",
+    "*.zip",
+    ".env"
+  ],
+  "exec": "ts-node src/server.ts",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "delay": 2500
+}
